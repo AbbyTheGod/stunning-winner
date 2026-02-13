@@ -1,0 +1,25 @@
+[Unit]
+Description=Polymarket 5M BTC Trading Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=botuser
+WorkingDirectory=/opt/polymarket-bot
+EnvironmentFile=/opt/polymarket-bot/.env
+ExecStart=/opt/polymarket-bot/venv/bin/python -u bot.py
+Restart=always
+RestartSec=10
+
+# Logging
+StandardOutput=append:/opt/polymarket-bot/bot.log
+StandardError=append:/opt/polymarket-bot/bot.log
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/polymarket-bot
+
+[Install]
+WantedBy=multi-user.target

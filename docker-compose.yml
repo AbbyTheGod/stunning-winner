@@ -1,0 +1,18 @@
+services:
+  bot:
+    build: .
+    env_file: .env
+    restart: unless-stopped
+    volumes:
+      - ./logs:/app/logs
+      - ./paper_trades.csv:/app/paper_trades.csv
+    # Change command for different modes:
+    # Paper trade (test first):
+    # command: python -u bot.py --paper
+    # Live trade:
+    command: python -u bot.py
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
